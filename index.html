@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>WinInOne - Demo Bot (No Login)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-gray-100 min-h-screen flex items-center justify-center">
+  <div id="app" class="w-full max-w-3xl p-6">
+    <div id="mainUI" class="bg-gray-800 rounded-2xl p-6 shadow-xl">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center space-x-4">
+          <img id="logo" src="logo.png" class="w-14 h-14 rounded" alt="logo"/>
+          <div>
+            <h2 class="text-xl font-bold">WinInOne - Demo (No Login)</h2>
+            <a href="https://t.me/wininone202" target="_blank" class="text-sm text-indigo-300">Telegram Group</a>
+          </div>
+        </div>
+        <div class="text-right">
+          <div class="text-sm">Expiry:</div>
+          <select id="expiry" class="p-2 rounded bg-gray-700 border border-gray-600">
+            <option value="1">1 minute</option>
+            <option value="2">2 minutes</option>
+            <option value="3">3 minutes</option>
+            <option value="5" selected>5 minutes</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4">
+        <div class="bg-gray-700 p-4 rounded">
+          <h3 class="font-semibold mb-2">Platform & Asset</h3>
+          <select id="platform" class="w-full p-2 rounded mb-3 bg-gray-800 border border-gray-600"></select>
+          <select id="asset" class="w-full p-2 rounded bg-gray-800 border border-gray-600"></select>
+          <div class="mt-3">
+            <label class="text-sm">Amount (per trade)</label>
+            <input id="amount" type="number" value="100" class="w-full p-2 rounded bg-gray-800 border border-gray-600" />
+          </div>
+          <div class="mt-3 flex space-x-2">
+            <button id="startAuto" class="flex-1 p-2 bg-green-600 rounded">Start Auto-Trade</button>
+            <button id="stopAuto" class="flex-1 p-2 bg-red-600 rounded hidden">Stop</button>
+          </div>
+        </div>
+
+        <div class="bg-gray-700 p-4 rounded">
+          <h3 class="font-semibold mb-2">Live Signal</h3>
+          <div id="signalBox" class="p-3 bg-gray-800 rounded text-center">
+            <div id="signalTxt" class="text-lg">No signal yet</div>
+            <div id="signalMeta" class="text-sm text-gray-300 mt-2"></div>
+            <div class="mt-3">
+              <button id="placeTradeBtn" class="p-2 bg-indigo-600 rounded">Place Trade Now</button>
+            </div>
+          </div>
+          <div class="mt-4">
+            <h4 class="font-semibold">Trade Log</h4>
+            <div id="log" class="h-56 overflow-auto text-sm mt-2 p-2 bg-gray-800 rounded"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <audio id="beep" src="beep.wav"></audio>
+  <script src="app.js"></script>
+</body>
+</html>
